@@ -2,9 +2,26 @@
 
 Throwaway repo for ST#11 — validates T2.1 (reviewer structured output).
 
-A trivial Python module with a single function `greet(name)` that returns a greeting.
-The card backlog asks for two enhancements:
-1. Add a `formal=True` option that returns "Good day, {name}." instead of "Hello, {name}!".
-2. Add a unit test covering both formal and informal modes.
+A trivial Python module with a single function `greet(name, formal=False)` that returns a greeting.
 
-Both PRs should be reviewed and merged by the reviewer agent.
+## Usage
+
+```python
+from greet import greet
+
+greet("Ada")              # "Hello, Ada!"
+greet("Ada", formal=True) # "Good day, Ada."
+```
+
+## Running tests
+
+```bash
+pytest
+```
+
+Tests are in `test_greet.py` at the repo root and cover both informal (default) and formal modes.
+
+## Completed enhancements
+
+1. Added `formal=True` option — returns `"Good day, {name}."` instead of `"Hello, {name}!"` (backwards-compatible).
+2. Added `test_greet.py` with pytest-style tests covering both modes.
