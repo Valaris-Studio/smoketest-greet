@@ -1,4 +1,6 @@
-def greet(name):
+def greet(name, *, formal=False):
+    if formal:
+        return f"Good day, {name}."
     return f"Hello, {name}!"
 
 
